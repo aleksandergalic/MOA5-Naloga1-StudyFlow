@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">StudyFlow</string>
+    <string name="add_task">Dodaj nalogo</string>
+    <string name="new_task">Nova naloga</string>
+    <string name="task_name_hint">Ime naloge</string>
+    <string name="task_description_hint">Opis naloge</string>
+    <string name="subject_label">Predmet</string>
+    <string name="priority_label">Prioriteta</string>
+    <string name="priority_low">Nizka</string>
+    <string name="priority_medium">Srednja</string>
+    <string name="priority_high">Visoka</string>
+    <string name="important_task">Pomembna naloga</string>
+    <string name="important_short">Pomembna</string>
+    <string name="completed">Opravljeno</string>
+    <string name="select_date">Izberi rok</string>
+    <string name="save_task">Shrani nalogo</string>
+    <string name="details">Podrobnosti</string>
+    <string name="sample_subject">Matematika</string>
+    <string name="sample_task_info">Matematika • Visoka prioriteta</string>
+    <string name="task_info_format">%1$s • %2$s • Rok: %3$s</string>
+    <string name="detail_subject_format">Predmet: %1$s</string>
+    <string name="detail_priority_format">Prioriteta: %1$s</string>
+    <string name="detail_date_format">Rok: %1$s</string>
+    <string name="notification_channel_name">StudyFlow obvestila</string>
+    <string name="notification_channel_description">Obvestila o šolskih nalogah</string>
+    <string name="notification_title">StudyFlow – nova naloga</string>
+    <string name="notification_text">Dodana naloga: %1$s</string>
+    <string name="task_added_toast">Naloga uspešno dodana!</string>
+    <string name="task_saved_toast">Naloga shranjena</string>
+    <string name="enter_task_name_error">Vnesi ime naloge</string>
+    <string name="date_not_selected">Ni izbran</string>
+</resources>
