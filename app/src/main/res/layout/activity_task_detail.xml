@@ -1,47 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    tools:context=".TaskDetailActivity">
 
     <TextView
         android:id="@+id/detailName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/task_name_hint"
+        android:textColor="@color/text_primary"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:textColor="@color/text_primary"/>
+        tools:text="Domača naloga" />
 
     <TextView
         android:id="@+id/detailDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:textColor="@color/text_primary"
         android:textSize="18sp"
-        android:layout_marginTop="20dp"/>
+        tools:text="Reši naloge 1 do 5" />
 
     <TextView
         android:id="@+id/detailSubject"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:textColor="@color/text_secondary"
-        android:layout_marginTop="20dp"/>
+        tools:text="Predmet: Matematika" />
 
     <TextView
         android:id="@+id/detailPriority"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:textColor="@color/text_secondary"
-        android:layout_marginTop="12dp"/>
+        tools:text="Prioriteta: Visoka" />
 
     <TextView
         android:id="@+id/detailDate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:textColor="@color/text_secondary"
-        android:layout_marginTop="12dp"/>
+        tools:text="Rok: 20.12.2026" />
+
+    <TextView
+        android:id="@+id/detailStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/text_secondary"
+        tools:text="Status: Pomembna naloga" />
 
 </LinearLayout>

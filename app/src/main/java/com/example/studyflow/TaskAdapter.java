@@ -12,14 +12,14 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
-    private final ArrayList<Task> tasks;
     private final Context context;
+    private final List<Task> tasks;
 
-    public TaskAdapter(Context context, ArrayList<Task> tasks) {
+    public TaskAdapter(Context context, List<Task> tasks) {
         this.context = context;
         this.tasks = tasks;
     }
@@ -27,8 +27,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     @NonNull
     @Override
     public TaskViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context)
-                .inflate(R.layout.item_task, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.item_task, parent, false);
         return new TaskViewHolder(view);
     }
 
@@ -45,21 +44,15 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         holder.important.setOnCheckedChangeListener(null);
         holder.completed.setOnCheckedChangeListener(null);
-
         holder.important.setChecked(task.isImportant());
         holder.completed.setChecked(task.isCompleted());
 
-        holder.important.setOnCheckedChangeListener((button, checked) -> {
-            task.setImportant(checked);
-        });
-
-        holder.completed.setOnCheckedChangeListener((button, checked) -> {
-            task.setCompleted(checked);
-        });
+        holder.important.setOnCheckedChangeListener((button, checked) -> task.setImportant(checked));
+        holder.completed.setOnCheckedChangeListener((button, checked) -> task.setCompleted(checked));
 
         holder.details.setOnClickListener(v -> {
-            Intent intent = new Intent(context, TaskDetailActivity.class);
-            intent.putExtra("task", task);
+            Intent intent = new Intent(context, TaskDetailActivity.class)
+                    .putExtra("task", task);
             context.startActivity(intent);
         });
     }
@@ -69,15 +62,15 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         return tasks.size();
     }
 
-    static class TaskViewHolder extends RecyclerView.ViewHolder {
+    public static class TaskViewHolder extends RecyclerView.ViewHolder {
+        final TextView name;
+        final TextView info;
+        final CheckBox important;
+        final CheckBox completed;
+        final Button details;
 
-        TextView name, info;
-        CheckBox important, completed;
-        Button details;
-
-        TaskViewHolder(View itemView) {
+        TaskViewHolder(@NonNull View itemView) {
             super(itemView);
-
             name = itemView.findViewById(R.id.txtTaskName);
             info = itemView.findViewById(R.id.txtTaskInfo);
             important = itemView.findViewById(R.id.checkTaskImportant);
